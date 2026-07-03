@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Shield, Plus, Search, ScrollText, LayoutDashboard } from "lucide-react";
+import { Shield, Plus, Search, ScrollText, LayoutDashboard, Terminal } from "lucide-react";
 import { api } from "./api";
 import type { Secret, AuditEntry, Stats } from "./api";
 import { StatsCards } from "./components/StatsCards";
@@ -60,47 +60,74 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100">
-      <header className="border-b border-gray-800 bg-gray-900/50 backdrop-blur sticky top-0 z-40">
+    <div className="min-h-screen text-gray-100 relative">
+      {/* Animated Grid Background */}
+      <div className="cyber-grid-bg" />
+
+      {/* Header */}
+      <header className="border-b border-white/[0.06] bg-vault-900/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="bg-blue-600 p-2 rounded-lg">
-              <Shield size={22} className="text-white" />
+          <div className="flex items-center gap-3 animate-fade-in">
+            <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/20 glow-pulse">
+              <Shield size={20} className="text-cyan-400" strokeWidth={1.8} />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-white leading-tight">Secrets Manager</h1>
-              <p className="text-xs text-gray-500">AES-256-GCM Encrypted Vault</p>
+              <h1 className="text-lg font-bold text-white tracking-tight leading-tight">
+                Secrets Manager
+              </h1>
+              <div className="flex items-center gap-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                <p className="text-[10px] font-mono uppercase tracking-widest text-cyan-500/60">
+                  AES-256-GCM Vault
+                </p>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <nav className="flex bg-gray-800 rounded-lg p-1 mr-3">
+
+          <div className="flex items-center gap-3 animate-fade-in delay-2">
+            {/* Tab Navigation */}
+            <nav className="flex glass-card rounded-xl p-1">
               <button
                 onClick={() => setTab("dashboard")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm transition ${tab === "dashboard" ? "bg-gray-700 text-white" : "text-gray-400 hover:text-white"}`}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  tab === "dashboard"
+                    ? "bg-cyan-500/15 text-cyan-400 shadow-sm shadow-cyan-500/10"
+                    : "text-gray-500 hover:text-gray-300"
+                }`}
               >
-                <LayoutDashboard size={15} /> Vault
+                <LayoutDashboard size={15} strokeWidth={1.8} /> Vault
               </button>
               <button
                 onClick={() => setTab("audit")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm transition ${tab === "audit" ? "bg-gray-700 text-white" : "text-gray-400 hover:text-white"}`}
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  tab === "audit"
+                    ? "bg-cyan-500/15 text-cyan-400 shadow-sm shadow-cyan-500/10"
+                    : "text-gray-500 hover:text-gray-300"
+                }`}
               >
-                <ScrollText size={15} /> Audit Log
+                <ScrollText size={15} strokeWidth={1.8} /> Audit Log
               </button>
             </nav>
+
+            {/* New Secret Button */}
             <button
               onClick={() => setShowModal(true)}
-              className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+              className="btn-cyber flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium"
             >
-              <Plus size={16} /> New Secret
+              <Plus size={16} strokeWidth={2} /> New Secret
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
+      {/* Main */}
+      <main className="max-w-7xl mx-auto px-6 py-8 space-y-6 relative">
         {error && (
-          <div className="bg-red-900/30 border border-red-800 text-red-400 px-4 py-3 rounded-lg text-sm">
-            {error} — Make sure the Flask backend is running on port 5000.
+          <div className="glass-card border-red-500/20 border rounded-xl px-5 py-4 animate-scale-in flex items-center gap-3">
+            <Terminal size={16} className="text-red-400 flex-shrink-0" />
+            <p className="text-red-400 text-sm font-mono">
+              {error} — <span className="text-gray-500">Flask backend must be running on :5000</span>
+            </p>
           </div>
         )}
 
@@ -108,14 +135,15 @@ function App() {
           <>
             <StatsCards stats={stats} />
 
-            <div className="flex items-center gap-3">
-              <div className="relative flex-1">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+            {/* Search */}
+            <div className="animate-slide-up delay-3">
+              <div className="relative">
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600" strokeWidth={1.8} />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search secrets..."
-                  className="w-full bg-gray-900 border border-gray-800 rounded-lg pl-9 pr-4 py-2 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full glass-card border border-white/[0.06] rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:outline-none transition-all duration-300 placeholder:text-gray-600 font-mono"
                 />
               </div>
             </div>
@@ -126,9 +154,15 @@ function App() {
 
         {tab === "audit" && (
           <>
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-white">Audit Trail</h2>
-              <button onClick={loadAudit} className="text-sm text-gray-400 hover:text-white">
+            <div className="flex items-center justify-between animate-fade-in">
+              <div>
+                <h2 className="text-xl font-bold text-white tracking-tight">Audit Trail</h2>
+                <p className="text-xs text-gray-600 font-mono mt-0.5">Immutable event log</p>
+              </div>
+              <button
+                onClick={loadAudit}
+                className="text-sm text-gray-500 hover:text-cyan-400 transition-colors duration-300 font-medium"
+              >
                 Refresh
               </button>
             </div>
